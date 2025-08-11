@@ -1,6 +1,8 @@
 <?php
 
 use App\Events\TestMessage;
+use App\Http\Controllers\ChatController;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,9 +16,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
 Route::get('/', function () {
-    return view('welcome');
+    return view('chat');
 });
+
+Route::get('/sender', [ChatController::class, 'sender']);
+Route::get('/receiver', [ChatController::class, 'receiver']);
+Route::post('/send-message', [ChatController::class, 'sendMessage']);
 
 Route::get('/send-test', function () {
     broadcast(new TestMessage('Hello from Laravel WebSockets!'));
