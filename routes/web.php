@@ -16,13 +16,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
 Route::get('/', function () {
-    return view('chat');
+    return view('welcome');
 });
+
+// Route::get('/', function () {
+//     return view('chat');
+// });
 
 Route::get('/sender', [ChatController::class, 'sender']);
 Route::get('/receiver', [ChatController::class, 'receiver']);
